@@ -79,6 +79,9 @@ const ROWS: Row[] = [
   ['Roof box, 400 litres', 'roof-box', 'exterior', 'Western', 'new', 19500, 22900, 6, 'Western Wheel Co.', [], 500, 6, 10, 'Opens from both sides and locks. Needs roof bars.'],
 ];
 
+/** Parts whose close-up render shows too little to be useful. */
+const NO_CLOSE_UP = ['brake-shoes', 'bumper', 'roof-box', 'tyre', 'wheel-y', 'wheel-mesh', 'wheel-multi'];
+
 export const LISTINGS: Listing[] = ROWS.map(
   ([title, photo, category, brand, condition, price, mrp, stock, seller, fits, deliveryFee, deliveryDays, returnDays, description], i) => ({
     id: `p${101 + i}`,
@@ -86,7 +89,7 @@ export const LISTINGS: Listing[] = ROWS.map(
     mrp: mrp || undefined,
     city: SELLERS[seller],
     partNumber: `${brand.slice(0, 2).toUpperCase()}-${4100 + i * 37}`,
-    photos: [img(photo), img(`${photo}-2`), img(`${photo}-3`)],
+    photos: ['', '-2', ...(NO_CLOSE_UP.includes(photo) ? [] : ['-3'])].map((angle) => img(photo + angle)),
     ...detailsFor(`p${101 + i}`),
     listedAt: new Date(Date.UTC(2026, 10, 30 - ((i * 7) % 29))).toISOString(),
   }),
