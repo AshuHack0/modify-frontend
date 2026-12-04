@@ -1,0 +1,59 @@
+/* Light theme for the marketplace. Scoped to .market so the 3D studio pages keep their own look. */
+.market {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #f2f3f5;
+  --card: #ffffff;
+  --ink: #15171c;
+  --text: #15171c;
+  --muted: #5c626e;
+  --line: #e1e4e9;
+  --border: #c3c8d1;
+  --accent: #cf3a0a;
+  --accent-dark: #a82d05;
+  --accent-tint: #fff0ea;
+  --good: #0b7544;
+  --good-tint: #e5f5ec;
+  --warn: #8a5300;
+  --warn-tint: #fff4dc;
+  --signal: #cf3a0a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+html:has(.market), body:has(.market) { background: #fff; }
+body:has(.market)::after { content: none; }
+
+.market main { flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 24px 24px 72px; }
+.market h1 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.market h2 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
+.market h3 { font-size: 16px; }
+.market [hidden] { display: none; }
+
+.market .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px;
+  border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.market .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.market .btn.ghost { background: #fff; color: var(--ink); border-color: var(--border); }
+.market .btn.ghost:hover { border-color: var(--ink); }
+.market .btn.small { min-height: 36px; padding: 0 16px; font-size: 14px; }
+.market .btn:disabled { background: var(--panel); border-color: var(--line); color: var(--muted); cursor: default; }
+.market .link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.market .link:hover { color: var(--accent); }
+
+.market .field { display: grid; gap: 5px; font-size: 14px; font-weight: 550; align-content: start; }
+.market .field small { font-weight: 400; color: var(--muted); }
+.market .field input, .market .field select, .market .field textarea, :where(.market) .input {
+  width: 100%; min-width: 0; min-height: 44px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #fff; font-size: 15px; font-weight: 400;
+}
+.market select:disabled { color: #9298a3; background: var(--panel); }
+.market .muted { color: var(--muted); }
+.market .alert { color: #a61b1b; font-weight: 550; }
+.market .empty { display: grid; justify-items: center; gap: 14px; text-align: center; padding: 64px 20px; border-radius: 16px; background: var(--panel); }

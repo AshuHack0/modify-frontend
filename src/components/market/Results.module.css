@@ -1,0 +1,33 @@
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 36px; align-items: start; }
+.filters { font-size: 14px; }
+.filters section { display: grid; gap: 9px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.filters section:first-child { padding-top: 0; }
+.filters ul { list-style: none; display: grid; gap: 7px; }
+.filters li button { text-align: left; }
+.filters li button:hover { color: var(--accent); }
+.filters li button[aria-pressed='true'] { font-weight: 700; }
+.filters label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.filters small { color: var(--muted); font-weight: 400; }
+.filters input[type='checkbox'], .filters input[type='radio'], .fit input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.range { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; margin-top: 4px; }
+.range input { min-height: 36px; padding: 6px 8px; font-size: 13px; appearance: textfield; }
+.range button { padding: 0 12px !important; }
+.done { display: none !important; }
+.results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.finder { display: grid; gap: 16px; padding: 24px; border-radius: 16px; background: var(--panel); }
+.fit { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px; background: var(--good-tint); color: var(--good); font-weight: 600; cursor: pointer; }
+.fit input { accent-color: var(--good); }
+.head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 14px; }
+.head select { width: auto; margin-left: auto; min-height: 40px; }
+.toggle { display: none !important; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.chips button { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--panel); }
+.chips button:hover { background: var(--line); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .filters { display: none; }
+  .filters.open { display: block; position: fixed; inset: 0; z-index: 40; padding: 20px 20px 96px; background: #fff; overflow-y: auto; font-size: 16px; }
+  .done { display: inline-flex !important; position: fixed; inset: auto 20px 20px; }
+  .toggle { display: inline-flex !important; }
+  .head h1 { flex-basis: auto; }
+}

@@ -5,8 +5,8 @@ import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import styles from './MotionRoot.module.css';
 
-/** Routes that are apps, not pages: they manage their own scrolling (3D viewer, option panels). */
-const APP_ROUTES = ['/configurator', '/visualize'];
+/** Only the showcase pages get smooth scrolling. The marketplace and the 3D apps scroll natively. */
+const SHOWCASE_ROUTES = ['/studio', '/vehicles', '/identify', '/credits'];
 
 export const INTRO_DONE = 'modifed:intro-done';
 
@@ -44,7 +44,7 @@ function countUp(el: HTMLElement) {
  */
 export function MotionRoot() {
   const pathname = usePathname();
-  const app = APP_ROUTES.some((r) => pathname.startsWith(r));
+  const app = !SHOWCASE_ROUTES.some((r) => pathname.startsWith(r));
   const bar = useRef<HTMLDivElement>(null);
 
   // ---- Smooth scrolling --------------------------------------------------
@@ -61,10 +61,10 @@ export function MotionRoot() {
     };
   }, [app]);
 
-  // Every new page starts at the top.
+  // Every showcase page starts at the top. Elsewhere the browser restores the position on Back.
   useEffect(() => {
-    if (!window.location.hash) window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!app && !window.location.hash) window.scrollTo(0, 0);
+  }, [app, pathname]);
 
   // ---- Reveals and counters ---------------------------------------------
   useEffect(() => {

@@ -39,9 +39,9 @@ export function SiteFooter() {
         <div>
           <h4 className="mono">Parts</h4>
           <ul>
-            <li><Link href="/#parts">Wheels</Link></li>
-            <li><Link href="/#parts">Aero and body parts</Link></li>
-            <li><Link href="/#parts">Lights and accessories</Link></li>
+            <li><Link href="/studio#parts">Wheels</Link></li>
+            <li><Link href="/studio#parts">Aero and body parts</Link></li>
+            <li><Link href="/studio#parts">Lights and accessories</Link></li>
           </ul>
         </div>
         <div>

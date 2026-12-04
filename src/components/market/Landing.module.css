@@ -1,0 +1,4 @@
+.page { display: grid; gap: 96px; grid-template-columns: minmax(0, 1fr); }
+.page h2 { font-size: clamp(28px, 3.5vw, 46px); line-height: 1.04; letter-spacing: -0.045em; text-wrap: balance; }
+.page section > h2 { margin-bottom: 22px; }
+@media (max-width: 860px) { .page { gap: 64px; } }

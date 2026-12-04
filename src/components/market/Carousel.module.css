@@ -1,0 +1,12 @@
+.head { display: flex; align-items: center; gap: 20px; min-height: 46px; margin-bottom: 18px; }
+.head h2 { margin-right: auto; }
+.arrows { display: flex; gap: 8px; }
+.arrows button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff; transition: background 0.2s; }
+.arrows button:hover { background: var(--accent); }
+.arrows button:disabled { background: var(--panel); color: #9298a3; cursor: default; }
+/* Runs to the edge of the page, so the next card is always peeking in. */
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(190px, 19.5%, 280px); gap: 18px; margin: 0 -24px; padding: 0 24px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.track > * { scroll-snap-align: start; }
+.wide { grid-auto-columns: clamp(280px, 31%, 440px); }
+@media (max-width: 860px) { .arrows { display: none; } .track { gap: 12px; } }

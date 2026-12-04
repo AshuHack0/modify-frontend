@@ -1,0 +1,17 @@
+.sell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; height: 480px; border-radius: 28px; background: #ffd0bb; overflow: hidden; }
+.copy { display: grid; justify-items: start; gap: 16px; padding-left: 56px; }
+.copy p { max-width: 38ch; font-size: 18px; }
+.wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; height: 480px; padding: 0 12px; }
+.wall div { display: grid; gap: 12px; align-content: start; margin-top: -60px; }
+.wall div:nth-child(2) { margin-top: -180px; }
+.wall img { width: 100%; aspect-ratio: 1; object-fit: contain; padding: 8px; border-radius: 18px; background: #fff0e8; }
+/* Columns slide past each other as you scroll. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wall div { animation: up linear both; animation-timeline: view(); }
+    .wall div:nth-child(2) { animation-name: down; }
+  }
+}
+@keyframes up { from { transform: translateY(50px); } to { transform: translateY(-180px); } }
+@keyframes down { from { transform: translateY(-120px); } to { transform: translateY(110px); } }
+@media (max-width: 860px) { .sell { grid-template-columns: minmax(0, 1fr); height: auto; } .copy { padding: 32px 20px; } .wall { height: 260px; overflow: hidden; } }

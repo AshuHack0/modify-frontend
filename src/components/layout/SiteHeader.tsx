@@ -9,7 +9,7 @@ import styles from './SiteHeader.module.css';
 
 export function Logo() {
   return (
-    <Link href="/" className={styles.logo} aria-label="Modified home">
+    <Link href="/studio" className={styles.logo} aria-label="Modified home">
       <i aria-hidden />
       MODIFIED
     </Link>
@@ -17,18 +17,20 @@ export function Logo() {
 }
 
 const NAV = [
+  { href: '/', label: 'Marketplace' },
   { href: '/vehicles', label: 'Models' },
   { href: '/configurator/volvo-s90', label: 'Configurator' },
-  { href: '/#parts', label: 'Parts' },
+  { href: '/studio#parts', label: 'Parts' },
   { href: '/identify', label: 'Upload your car' },
 ];
 
 const MENU = [
+  { href: '/', label: 'Marketplace' },
   { href: '/vehicles', label: 'Models' },
   { href: '/configurator/volvo-s90', label: 'Configurator' },
   { href: '/identify', label: 'Upload your car' },
-  { href: '/#garage', label: 'Inside the garage' },
-  { href: '/#parts', label: 'Parts' },
+  { href: '/studio#garage', label: 'Inside the garage' },
+  { href: '/studio#parts', label: 'Parts' },
 ];
 
 /**

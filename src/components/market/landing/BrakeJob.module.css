@@ -1,0 +1,27 @@
+.job { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; border-radius: 24px; background: var(--panel); overflow: hidden; }
+.disc { position: relative; align-self: stretch; min-height: 300px; }
+.disc img { position: absolute; top: 50%; left: -22%; width: 108%; max-width: none; margin-top: -54%; }
+/* The disc turns as the section scrolls past. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .disc img { animation: turn linear both; animation-timeline: view(); }
+  }
+}
+@keyframes turn { from { transform: rotate(-120deg); } to { transform: rotate(120deg); } }
+.kit { display: grid; gap: 16px; padding: 48px 56px 48px 0; }
+.kit h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.05; letter-spacing: -0.04em; margin: 0; }
+.kit ul { list-style: none; display: grid; gap: 8px; }
+.kit label { display: grid; grid-template-columns: auto 64px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 8px 18px 8px 14px; border-radius: 14px; background: #fff; cursor: pointer; }
+.kit input { width: 20px; height: 20px; accent-color: var(--accent); }
+.kit label img { width: 64px; height: 64px; object-fit: contain; }
+.buy { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.buy p { display: grid; }
+.buy p strong { font-size: 28px; line-height: 1.2; letter-spacing: -0.035em; }
+@media (max-width: 860px) {
+  .job { grid-template-columns: minmax(0, 1fr); }
+  .disc { min-height: 190px; }
+  .disc img { width: 300px; left: 50%; top: auto; bottom: 0; margin: 0 0 0 -150px; }
+  .kit { padding: 24px 16px; }
+  .kit label { grid-template-columns: auto 48px minmax(0, 1fr) auto; gap: 10px; padding: 8px 12px; }
+  .kit label img { width: 48px; height: 48px; }
+}

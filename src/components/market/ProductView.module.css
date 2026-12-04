@@ -1,0 +1,56 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 80px; }
+.page h2 { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.06; letter-spacing: -0.042em; }
+.crumbs { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+.crumbs a:hover { text-decoration: underline; }
+/* The buy box spans both rows, so it stays in view beside the details. */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px 44px; align-items: start; }
+.gallery { grid-column: 1; }
+.buy { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 142px; }
+.details { grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 60px; }
+.details section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.key { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+.key div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 20px 22px; border-radius: 20px; background: #cdd8e6; }
+.key div:nth-child(2) { background: #ffd0bb; }
+.key div:nth-child(3) { background: #cfe8d8; }
+.key dd { font-size: clamp(22px, 2.5vw, 36px); line-height: 1.08; font-weight: 750; letter-spacing: -0.045em; text-wrap: balance; }
+.text { font-size: 18px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 60ch; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 32px; align-items: start; }
+.facts div { display: grid; grid-template-columns: 130px minmax(0, 1fr); padding: 10px 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); }
+.facts dd { font-weight: 550; overflow-wrap: anywhere; }
+.inBox { display: grid; gap: 14px; padding: 24px; border-radius: 20px; background: var(--panel); }
+.inBox ul { list-style: none; display: grid; gap: 10px; }
+.inBox li { display: flex; gap: 12px; }
+.inBox svg { flex: none; margin-top: 2px; color: var(--good); }
+.cars { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.cars li { display: grid; padding: 16px 20px; border-radius: 18px; background: var(--panel); }
+.cars span { font-size: 14px; color: var(--muted); }
+.cars strong { font-size: 24px; line-height: 1.25; letter-spacing: -0.035em; }
+.cars .mine { background: var(--good-tint); }
+.mine span, .mine strong { color: var(--good); }
+.level { display: flex; flex-wrap: wrap; gap: 8px; font-weight: 600; }
+.level span { padding: 6px 16px; border-radius: 999px; background: var(--ink); color: #fff; }
+.level span + span { background: var(--panel); color: var(--ink); }
+.steps { list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); font-size: 17px; }
+.steps li::before { content: counter(step); font-size: 30px; line-height: 1; font-weight: 750; letter-spacing: -0.04em; color: var(--accent); }
+.note { padding: 14px 18px; border-radius: 14px; background: var(--warn-tint); color: #6b4100; font-weight: 550; }
+.details .seller { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 22px 26px; border-radius: 22px; border: 1px solid var(--line); }
+.seller > span { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #ffd0bb; font-size: 24px; font-weight: 750; }
+.seller h3 { font-size: 20px; letter-spacing: -0.025em; }
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .gallery, .buy, .details { grid-column: 1; grid-row: auto; }
+  .buy { position: static; }
+  .details { gap: 48px; margin-top: 12px; }
+}
+@media (max-width: 560px) {
+  .page { gap: 60px; }
+  .key { gap: 8px; }
+  .key div { padding: 14px 12px; border-radius: 16px; }
+  .key dt { font-size: 13px; }
+  .key dd { font-size: 19px; overflow-wrap: anywhere; }
+  .cars { grid-template-columns: 1fr 1fr; }
+  .details .seller { grid-template-columns: auto minmax(0, 1fr); padding: 18px; }
+  .seller a { grid-column: 1 / -1; }
+}

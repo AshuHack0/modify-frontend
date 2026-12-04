@@ -1,0 +1,6 @@
+.footer { background: var(--panel); font-size: 14px; }
+.inner { display: grid; grid-template-columns: repeat(3, 1fr) 2fr; gap: 32px; max-width: 1440px; margin: 0 auto; padding: 40px 24px; }
+.inner div { display: grid; gap: 8px; align-content: start; }
+.inner a:hover { color: var(--accent); }
+.inner p { color: var(--muted); }
+@media (max-width: 720px) { .inner { grid-template-columns: 1fr 1fr; } .inner p { grid-column: 1 / -1; } }

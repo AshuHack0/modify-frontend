@@ -1,0 +1,23 @@
+.layout { display: grid; grid-template-columns: minmax(0, 760px) 260px; justify-content: space-between; gap: 48px; align-items: start; }
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.form section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.form > button { justify-self: start; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.photos > * { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--panel); }
+.photos img { width: 100%; height: 100%; object-fit: cover; }
+.photos button { position: absolute; top: 6px; right: 6px; padding: 5px; border-radius: 50%; background: #fff; display: flex; }
+.photos label { display: grid; place-content: center; justify-items: center; gap: 4px; border: 2px dashed var(--border); cursor: pointer; text-align: center; font-weight: 600; font-size: 14px; }
+.photos label:hover, .photos label:focus-within { border-color: var(--accent); color: var(--accent); }
+.photos small { font-weight: 400; color: var(--muted); }
+.photos input { position: absolute; opacity: 0; inset: 0; width: 100%; cursor: pointer; }
+.check { display: flex; align-items: center; gap: 10px; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.fit { display: grid; grid-template-columns: 1.4fr 1.2fr 0.8fr 0.8fr auto; gap: 8px; }
+.fit button { padding: 0 6px; }
+.fit button:disabled { opacity: 0.3; }
+.add { justify-self: start; }
+.preview { position: sticky; top: 150px; display: grid; gap: 12px; }
+@media (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } .preview { position: static; max-width: 260px; } }
+@media (max-width: 620px) { .three { grid-template-columns: 1fr 1fr; } .photos { grid-template-columns: 1fr 1fr; } .fit { grid-template-columns: 1fr 1fr; padding-bottom: 12px; border-bottom: 1px solid var(--line); } }

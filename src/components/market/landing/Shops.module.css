@@ -1,0 +1,8 @@
+.shop { display: grid; align-content: start; }
+.shop strong { font-size: 20px; letter-spacing: -0.025em; }
+.shop:hover strong { color: var(--accent); }
+/* One big photo, with the others stacked beside it. */
+.photos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; height: 270px; margin-bottom: 14px; border-radius: 22px; overflow: hidden; }
+.three { grid-template: 1fr 1fr / 1.9fr 1fr; }
+.three img:first-child { grid-row: span 2; }
+.photos img { width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: 10px; background: var(--panel); }

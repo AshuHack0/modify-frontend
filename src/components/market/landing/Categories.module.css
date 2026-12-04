@@ -1,0 +1,17 @@
+.panels { display: flex; gap: 10px; height: 380px; }
+.panels a { position: relative; flex: 1 1 0; min-width: 0; border-radius: 22px; background: var(--panel); overflow: hidden; transition: flex-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s; }
+.panels img { position: absolute; left: 50%; top: 44%; width: 250px; max-width: none; transform: translate(-50%, -50%) scale(0.56); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.panels strong { position: absolute; left: 18px; right: 12px; bottom: 18px; font-size: 16px; line-height: 1.2; letter-spacing: -0.015em; transition: bottom 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.panels span { position: absolute; left: 18px; bottom: 16px; font-size: 14px; white-space: nowrap; opacity: 0; transition: opacity 0.25s; }
+/* The first panel is open until you point at another one. */
+.panels:not(:hover, :focus-within) a:first-child, .panels a:hover, .panels a:focus-visible { flex-grow: 2.7; background: #ffd0bb; }
+.panels:not(:hover, :focus-within) a:first-child img, .panels a:hover img, .panels a:focus-visible img { transform: translate(-50%, -50%) scale(1.08); }
+.panels:not(:hover, :focus-within) a:first-child strong, .panels a:hover strong, .panels a:focus-visible strong { bottom: 40px; }
+.panels:not(:hover, :focus-within) a:first-child span, .panels a:hover span, .panels a:focus-visible span { opacity: 1; }
+@media (max-width: 1000px) {
+  .panels { height: 220px; margin: 0 -24px; padding: 0 24px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 24px; scrollbar-width: none; }
+  .panels a { flex: 0 0 160px !important; scroll-snap-align: start; }
+  .panels img { transform: translate(-50%, -50%) scale(0.6) !important; }
+  .panels strong { bottom: 16px !important; }
+  .panels span { display: none; }
+}

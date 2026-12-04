@@ -7,13 +7,13 @@ const geistSans = localFont({ src: './fonts/GeistVF.woff', variable: '--font-san
 const geistMono = localFont({ src: './fonts/GeistMonoVF.woff', variable: '--font-mono', weight: '100 900' });
 
 export const metadata: Metadata = {
-  title: 'Modified — 3D Vehicle Configurator',
-  description: 'Customise every detail. Explore your vehicle in 3D. Make it yours.',
+  title: 'Modified — Car parts marketplace',
+  description: 'Buy and sell car parts that fit your car: brakes, filters, suspension, wheels and more.',
 };
 
 export const viewport: Viewport = { themeColor: '#07080a', width: 'device-width', initialScale: 1 };
 
-const INIT = `(function(){var d=document.documentElement;d.classList.add('js');try{if(location.pathname==='/'&&!sessionStorage.getItem('modifed:intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.setAttribute('data-intro','');}}catch(e){}})();`;
+const INIT = `(function(){var d=document.documentElement;d.classList.add('js');try{if(location.pathname==='/studio'&&!sessionStorage.getItem('modifed:intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.setAttribute('data-intro','');}}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

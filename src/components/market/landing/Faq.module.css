@@ -1,0 +1,8 @@
+.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-size: 26px; line-height: 1; font-weight: 400; color: var(--accent); }
+.faq details[open] summary::after { content: '−'; }
+.faq p { padding-bottom: 22px; max-width: 62ch; color: #434956; }
+@media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); gap: 0; } }

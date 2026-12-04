@@ -1,0 +1,16 @@
+.gallery { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+.single { grid-template-columns: minmax(0, 1fr); }
+.thumbs { display: grid; gap: 10px; align-content: start; }
+.thumbs button { aspect-ratio: 1; border-radius: 14px; background: var(--panel); overflow: hidden; box-shadow: inset 0 0 0 2px transparent; }
+.thumbs button[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--ink); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.photo { position: relative; height: 560px; border-radius: 28px; background: #e9ecf1; overflow: hidden; }
+.photo > img { width: 100%; height: 100%; object-fit: contain; animation: show 0.4s; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) { .photo:hover > img { transform: scale(1.8); } }
+.save { position: absolute; top: 18px; right: 18px; }
+@keyframes show { from { opacity: 0.2; } }
+@media (max-width: 860px) {
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .thumbs { order: 2; grid-auto-flow: column; justify-content: start; grid-auto-columns: 72px; }
+  .photo { height: auto; aspect-ratio: 1.05; border-radius: 22px; }
+}
