@@ -1,0 +1,31 @@
+/* Tokens from the Figma file "Modified · Web". */
+.store {
+  --red: #e5202b;
+  --red-dark: #c41a24;
+  --red-tint: #fff0f1;
+  --ink: #16181d;
+  --night: #101215;
+  --grey: #6b7280;
+  --mute: #9ca3af;
+  --line: #e6e8ec;
+  --bg: #f5f6f8;
+  --tile: #dfe3e8;
+  --green: #12a150;
+  --r-md: 10px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --pad: 64px;
+  color-scheme: light;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.store main { flex: 1; }
+.store :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+@media (max-width: 1100px) { .store { --pad: 32px; } }
+@media (max-width: 640px) { .store { --pad: 16px; } }

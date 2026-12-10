@@ -1,0 +1,16 @@
+.footer { background: var(--night); color: #fff; }
+.inner { max-width: 1440px; margin: 0 auto; padding: 56px var(--pad) 0; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto); gap: 48px 100px; padding-bottom: 38px; border-bottom: 1px solid #2a2d33; }
+.top > .col:not(:last-child) { padding-right: 52px; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 20px; line-height: 24px; font-weight: 800; letter-spacing: -0.2px; }
+.logo span { width: 30px; height: 30px; border-radius: 7px; background: var(--red); }
+.brand p { max-width: 330px; margin-top: 18px; font-size: 13px; line-height: 20px; color: var(--mute); }
+.col { padding-top: 6px; }
+.col h3 { font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--mute); }
+.col ul { list-style: none; display: grid; gap: 11px; margin-top: 12px; font-size: 13px; line-height: 21px; font-weight: 500; white-space: nowrap; }
+.col a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 82px; font-size: 12px; font-weight: 500; }
+.bottom ul { list-style: none; display: flex; gap: 22px; }
+@media (max-width: 1240px) { .top { gap: 40px 48px; } .top > .col:not(:last-child) { padding-right: 0; } }
+@media (max-width: 900px) { .top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .brand { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .bottom { flex-direction: column; align-items: flex-start; justify-content: center; height: auto; padding: 24px 0; } .bottom ul { flex-wrap: wrap; gap: 8px 18px; } }

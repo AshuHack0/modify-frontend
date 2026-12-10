@@ -226,6 +226,10 @@ html[data-intro] body {
   overflow: hidden;
 }
 
+/* The Figma storefront home (src/components/storefront) is white, without the film grain. */
+html:has(.store_marker), body:has(.store_marker) { background: #fff; }
+body:has(.store_marker)::after { content: none; }
+
 /* ---- Shared type helpers ----------------------------------------------- */
 /* Technical label: monospaced, uppercase, tracked. Used for eyebrows, specs and indexes. */
 .mono {
